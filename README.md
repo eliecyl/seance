@@ -1,4 +1,4 @@
-# Séance
+# Clap
 
 Appli personnelle pour choisir un film selon ses plateformes en France.
 
