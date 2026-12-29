@@ -1,4 +1,5 @@
 :root{color-scheme:dark;--bg:#16090d;--ink:#fff4ee;--dim:#cbb0b0;--red:#ff5340;--glass:rgba(70,34,42,.62);--line:rgba(255,235,228,.13);--fill:rgba(255,235,228,.1);--spring:cubic-bezier(.22,1.25,.36,1);--out:cubic-bezier(.2,.8,.2,1)}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);overflow-x:clip}
 body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
