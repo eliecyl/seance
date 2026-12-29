@@ -25,3 +25,5 @@ Appli personnelle pour choisir un film selon ses plateformes en France.
 - « Arrivés récemment » se remplit à partir de la deuxième mise à jour : l'appli compare le catalogue du jour à celui de la veille.
 - Sur chaque fiche, « Letterboxd » ouvre la page du film. Connecté à ton compte, tu y retrouves les notes de tes amis. Sur iPhone et iPad, « Chercher dans l'appli Letterboxd » lance la recherche du film dans l'appli.
 - Toucher une plateforme ouvre la fiche du film (Netflix, Disney+, Apple TV quand l'identifiant est connu), une recherche du titre (Netflix, Prime Video), ou la page TMDB du film, qui renvoie vers la plateforme (Canal+ et les autres).
+- Récompenses : Wikidata (et la liste des César du meilleur film dans `scripts/build-data.mjs`). Thèmes : mots-clés TMDB. Les règles des collections sont dans `collections.js`.
+- Icônes : Lucide, licence ISC.

@@ -29,7 +29,7 @@ jobs:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
           REGION: FR
-      - run: cp index.html app.css app.js sw.js manifest.webmanifest icon-*.png dist/
+      - run: cp index.html app.css app.js icons.js collections.js sw.js manifest.webmanifest icon-*.png dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
