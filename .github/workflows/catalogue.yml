@@ -20,11 +20,20 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Construire le catalogue
-        run: node scripts/build-data.mjs
+        # Quand seule l'interface change, on garde le catalogue déjà en ligne : la mise à jour prend une minute
+        run: |
+          mkdir -p dist
+          if [ "$GITHUB_EVENT_NAME" = push ] && ! git diff --name-only HEAD^ HEAD | grep -q '^scripts/' && curl -fsSL -o dist/films.bin "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/films.bin"; then
+            echo "Catalogue en ligne conservé"
+          else
+            node scripts/build-data.mjs
+          fi
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
