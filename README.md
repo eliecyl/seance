@@ -22,6 +22,7 @@ Appli personnelle pour choisir un film selon ses plateformes en France.
 - Ta liste, tes films vus et l'import Letterboxd restent sur chaque appareil. Ils ne passent pas de l'iPhone au Mac.
 - Autre pays : remplace `REGION: FR` dans `.github/workflows/catalogue.yml` (par exemple `BE`).
 - « Au cinéma » : sorties nationales de TMDB. Les horaires s’ouvrent sur AlloCiné ; les salles par défaut se changent dans l’appli (Tes cinémas, Modifier).
+- Pointage : chaque semaine, coche dans l’appli les films qui passent dans chaque cinéma. Il est enregistré sur l’appareil et expire le mardi soir.
 - `MIN_VOTES` (20 par défaut) écarte les films ayant très peu de votes sur TMDB.
 - « Arrivés récemment » se remplit à partir de la deuxième mise à jour : l'appli compare le catalogue du jour à celui de la veille.
 - Sur chaque fiche, « Letterboxd » ouvre la page du film. Connecté à ton compte, tu y retrouves les notes de tes amis. Sur iPhone et iPad, « Chercher dans l'appli Letterboxd » lance la recherche du film dans l'appli.
