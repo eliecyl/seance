@@ -1,0 +1,9 @@
+name: Essai
+on: {push: {branches: [essai]}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node essai.mjs
+        env: {K: "${{ secrets.TMDB_KEY }}"}
