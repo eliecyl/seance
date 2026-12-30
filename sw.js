@@ -1,5 +1,5 @@
 /* Appli : servie depuis le téléphone, remplacée d'un bloc à chaque version. Catalogue : affiché tout de suite, vérifié en arrière-plan. */
-const C='clap-29',K='clap-catalogue',APP=['./','index.html','app.css','app.js','icons.js','collections.js','monde.js','manifest.webmanifest','icon-clap-180.png','icon-clap-512.png','icon-clap-trait.png'];
+const C='clap-30',K='clap-catalogue',APP=['./','index.html','app.css','app.js','icons.js','collections.js','monde.js','manifest.webmanifest','icon-relief-180.png','icon-relief-512.png','icon-relief-mini.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(APP.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C&&k!==K)await caches.delete(k);await self.clients.claim()})()));
 const sceau=r=>r&&(r.headers.get('etag')||r.headers.get('last-modified'));
