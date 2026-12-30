@@ -297,8 +297,9 @@ function recos(M){const a=pool().filter(f=>!isSeen(f)&&((f.iv||0)>=1500||isList(
  wl:['Ta watchlist','Disponibles maintenant, du plus au moins prometteur.',()=>a.filter(x=>isList(x[0]))],
  real:['Tes réalisateurs','Ce qu’il te reste à voir de ceux que tu notes le mieux.',()=>a.filter(x=>x[0].r.split(', ').some(r=>best.has(r)))],
  hors:['Surprises','Très bien notés, dans des genres que tu regardes peu.',()=>varie(a.filter(x=>x[0].g.length&&rare.includes(x[0].g[0])&&wr(x[0])>=7))]};
- const L=Object.entries(V).filter(([k])=>k!=='fav'||fv.length).map(([k,v])=>[k,v,v[2]()]).filter(x=>x[0]==='top'||x[2].length>2),[k,v,l]=L.find(x=>x[0]===angle)||L[0];amb(l[0]?.[0]);
- const reals=[...M.T.values()].filter(o=>o.k==='r'&&best.has(o.v)).sort((x,y)=>y.r/(y.n+1)-x.r/(x.n+1)).map(o=>[o.v,a.filter(x=>x[0].r.split(', ').includes(o.v))]).filter(x=>x[1].length),
+ const L=Object.entries(V).filter(([k])=>k!=='fav'||fv.length&&a.length>59).map(([k,v])=>[k,v,k==='fav'&&angle!=='fav'?[0,0,0]:v[2]()]).filter(x=>x[0]==='top'||x[2].length>2),[k,v,l]=L.find(x=>x[0]===angle)||L[0];amb(l[0]?.[0]);
+ const parR=new Map;for(const x of a)for(const r of x[0].r.split(', '))if(best.has(r)){const q=parR.get(r);q?q.push(x):parR.set(r,[x])}
+ const reals=[...M.T.values()].filter(o=>o.k==='r'&&best.has(o.v)).sort((x,y)=>y.r/(y.n+1)-x.r/(x.n+1)).map(o=>[o.v,parR.get(o.v)||[]]).filter(x=>x[1].length),
  reaC=([n,q])=>`<button data-act="qui" data-v="${esc(n)}">${portrait(n)}<b>${esc(n)}</b><small>${q.length} film${q.length>1?'s':''} à voir</small><span class="ev">${q.slice(0,3).map(x=>`<span class="im" data-id="${x[0].id}">${pic(x[0],185)}</span>`).join('')}</span></button>`,
  tete=(t,v2,n,vu)=>`<div class="rh"><h2>${t}</h2>${n>vu?`<button data-act="angle" data-v="${v2}">Tout voir</button>`:''}</div>`,
  wl=L.find(x=>x[0]==='wl')?.[2]||a.filter(x=>isList(x[0])),mur=(q,d)=>`<div class="murr">${q.map((x,i)=>tuile(x,i+d)).join('')}</div>`,
@@ -308,6 +309,7 @@ function recos(M){const a=pool().filter(f=>!isSeen(f)&&((f.iv||0)>=1500||isList(
  if(k!=='top')return onglets+mur(l.slice(0,nRec),0)+plus;
  const wr1=wl.length?`<section class="r">${tete('Ta watchlist','wl',wl.length,wl.length>2?3:9)}<div class="rail wlr">${wl.slice(0,12).map((x,i)=>tuile(x,1)).join('')}</div></section>`:'',re1=reals.length?`<section class="r">${tete('Tes réalisateurs','real',reals.length,10)}<div class="rail rea">${reals.slice(0,10).map(reaC).join('')}</div></section>`:'',reste=l.slice(9,nRec);
  return onglets+mur(l.slice(0,9),0)+wr1+re1+(reste.length?(wr1||re1?'<section class="r"><h2 style="margin-bottom:14px">Encore à ton goût</h2>':'<section style="margin-top:12px">')+mur(reste,9)+'</section>':'')+plus}
+let CH=0;function chauffe(){clearTimeout(CH);CH=setTimeout(()=>{const M=modele();if(!M.ok)return;let i=0;const L=pool().filter(f=>(f.iv||0)>=1500),pas=()=>{if(MOI.mo!==M)return;const t=performance.now();while(i<L.length&&performance.now()-t<7)estime(L[i++]);if(i<L.length)CH=setTimeout(pas,24)};pas()},1200)}
 /* ---- Mon bilan ---- */
 let per='',bm=null,bnote=0,btri='n',JC=null,LI=[],BL=null;
 /* Journal : les séances datées de l'export, puis ce qui est marqué « vu » dans Clap depuis */
@@ -459,7 +461,7 @@ function fete(host=document.body){if(reduced)return;const c=document.createEleme
 let tt;function toast(s){const t=$('#toast');(sheet.open?sheet:document.body).append(t);t.textContent=s;void t.offsetWidth;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 
 /* ---- Rendu et actions ---- */
-function draw(){view.innerHTML={soir:vSoir,expl:vExpl,toi:vToi,duo:vDuo,liste:vListe}[tab]();if(tab==='expl')results();vusBtn();if(tab==='toi')apresBilan();frais(view);fleches(view);$('#ttl').textContent=TABS.find(t=>t[0]===tab)[1];
+function draw(){chauffe();view.innerHTML={soir:vSoir,expl:vExpl,toi:vToi,duo:vDuo,liste:vListe}[tab]();if(tab==='expl')results();vusBtn();if(tab==='toi')apresBilan();frais(view);fleches(view);$('#ttl').textContent=TABS.find(t=>t[0]===tab)[1];
  $('#tabs').innerHTML||='<i></i>'+TABS.map(t=>`<button data-act="tab" data-v="${t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${t[2][0]==='<'?t[2]:`<path d="${t[2]}"/>`}</svg>${t[1]}</button>`).join('');
  $('#tabs [data-v=toi]').classList.toggle('pt',retard());$('#tabs i').style.transform=`translateX(${TABS.findIndex(t=>t[0]===tab)*100}%)`;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  const L=D.providers.filter(p=>my.has(p.k));$('#platbtn').innerHTML=(L.length?`<span class="emp">${L.slice(0,3).map(p=>logo(p.k,45)).join('')}</span>`:'')+ico('settings');$('#platbtn').setAttribute('aria-label','Réglages'+(L.length?`, ${L.length} plateforme${L.length>1?'s':''}`:''))}
