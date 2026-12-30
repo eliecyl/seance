@@ -20,7 +20,7 @@ const DURS=[[0,'Toute durée',0,999],[1,'Moins de 1 h 40',1,100],[2,'Moins de 2 
 /* Le soir, propose aussi les films qui se terminent avant minuit */
 const toMid=()=>{const n=new Date;return 1440-n.getHours()*60-n.getMinutes()},durs=()=>{const m=toMid();return m>=75&&m<=330?[...DURS,[4,'Fini avant minuit',1,m]]:DURS};
 const fin=f=>{if(!f.d)return'';const e=new Date(Date.now()+f.d*6e4);return`Fin vers ${e.getHours()} h ${String(e.getMinutes()).padStart(2,'0')}`};
-const SORTS={connu:'Les plus connus',nouv:'Derniers arrivés',note:'Meilleures notes',pepite:'Pépites méconnues',pop:'Les plus populaires',recent:'Les plus récents',ancien:'Les plus anciens',court:'Les plus courts',az:'Titre A–Z'};
+const SORTS={connu:'Les plus connus',nouv:'Derniers arrivés',note:'Meilleures notes IMDb',pepite:'Pépites méconnues',pop:'Les plus populaires',recent:'Les plus récents',ancien:'Les plus anciens',court:'Les plus courts',az:'Titre A–Z'};
 const TABS=[['soir','Ce soir','M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.500 10.500Z'],['expl','Explorer','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM16.200 16.200 21 21'],['toi','Pour toi',ICO.sparkles],['duo','Ensemble','M9 4H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4M11 5.500l7.500-1.300a2 2 0 0 1 2.300 1.600l1 10.500a2 2 0 0 1-1.600 2.300L12 20a1 1 0 0 1-1-1Z'],['liste','Ma liste','M6 4h12v17l-6-4.500L6 21Z']];
 
 /* Note pondérée : un 9/10 donné par 50 personnes ne passe pas devant un 8,5 donné par 500 000. */
@@ -192,8 +192,10 @@ function home(){const I=infos(),used=new Set,pick=(l,n)=>{const o=l.filter(f=>!u
  return SECS.map(([s,t])=>{const l=COLS.filter(c=>c.sec===s&&I.get(c.k).n>(s==='genre'||s==='real'||s==='prix'?0:2)&&colName(c));if(!l.length)return'';
   if(s==='une'){const c=l[0],fs=pick(I.get(c.k).f,5);return`<section class="r"><button class="une" data-act="col" data-v="${c.k}"><span class="tx"><h2>${esc(c.n)}</h2><span>${nf(I.get(c.k).n)} films sur ${actif()?esc(nomPl(actif())):'tes plateformes'}</span></span><span class="fan">${fs.map(f=>`<span data-id="${f.id}">${pic(f)}</span>`).join('')}</span></button></section>`}
   return`<section class="r"><div class="rh"><h2>${t}</h2></div><div class="tiles${l.length>5&&s!=='dec'?' deux':''}">${l.map(tile).join('')}</div></section>`}).join('')}
+/* Tri par note IMDb. Les films de moins de 1 000 votes viennent après : leur moyenne ne veut pas encore dire grand-chose */
+const rgIm=f=>!f.im?0:(f.iv||0)>=1000?2:1,parIm=(a,b)=>rgIm(b)-rgIm(a)||(b.im||b.tm||0)-(a.im||a.tm||0)||(b.iv||0)-(a.iv||0);
 function found(){const q=norm(F.q).split(' ').filter(Boolean);const C=COLS.find(c=>c.k===F.col);let a=pool().filter(f=>(!C||C.fn(f))&&(!F.g||f.g.includes(F.g))&&note(f)>=F.min&&(F.max>=240||f.d&&f.d<=F.max)&&(!F.dec||(F.dec===1?f.y&&f.y<1980:f.y>=F.dec&&f.y<F.dec+10))&&!ecarte(f)&&(!q.length||q.every(w=>cle(f).includes(w))));
- const s={connu:(a,b)=>(b.iv||b.tv||0)-(a.iv||a.tv||0),nouv:(a,b)=>newest(b).localeCompare(newest(a))||wr(b)-wr(a),note:(a,b)=>wr(b)-wr(a),pepite:(a,b)=>wr(b)-wr(a),pop:(a,b)=>(b.pop||0)-(a.pop||0),recent:(a,b)=>(b.y||0)-(a.y||0)||wr(b)-wr(a),ancien:(a,b)=>(a.y||9999)-(b.y||9999),court:(a,b)=>(a.d||999)-(b.d||999),az:(a,b)=>a.t.localeCompare(b.t,'fr')}[F.sort];if(F.sort==='pepite')a=a.filter(gem);if(F.sort==='nouv')a=a.filter(newest);return a.sort(s)}
+ const s={connu:(a,b)=>(b.iv||b.tv||0)-(a.iv||a.tv||0),nouv:(a,b)=>newest(b).localeCompare(newest(a))||wr(b)-wr(a),note:parIm,pepite:(a,b)=>wr(b)-wr(a),pop:(a,b)=>(b.pop||0)-(a.pop||0),recent:(a,b)=>(b.y||0)-(a.y||0)||wr(b)-wr(a),ancien:(a,b)=>(a.y||9999)-(b.y||9999),court:(a,b)=>(a.d||999)-(b.d||999),az:(a,b)=>a.t.localeCompare(b.t,'fr')}[F.sort];if(F.sort==='pepite')a=a.filter(gem);if(F.sort==='nouv')a=a.filter(newest);return a.sort(s)}
 const nFilt=()=>(F.min>0)+(F.max<240)+(F.dec>0);
 const accueil=()=>!F.q.trim()&&!F.col&&!F.all;
 const segVus=()=>`<div class="seg vusg" role="group" aria-label="Films affichés"><button data-act="vus" data-v="1" aria-pressed="${F.hide}">${ico('eye-off')}Pas encore vus</button><button data-act="vus" data-v="" aria-pressed="${!F.hide}">${ico('layers')}Tous les films</button></div>`;
