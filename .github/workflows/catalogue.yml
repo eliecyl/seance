@@ -3,7 +3,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "23 3 * * *"
+    # Deux passages : GitHub saute parfois une heure prévue
+    - cron: "41 2 * * *"
+    - cron: "13 10 * * *"
   workflow_dispatch:
 permissions:
   contents: read
