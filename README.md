@@ -1,4 +1,4 @@
-# Clap
+# CI-NÉ-MA
 
 Appli personnelle pour choisir un film selon ses plateformes en France.
 

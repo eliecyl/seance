@@ -199,3 +199,6 @@ dialog{width:660px;margin:auto;border-radius:28px;max-height:86vh;transform:tran
 .card .du{gap:11px;align-items:center}.du .nt{width:auto;height:auto;margin:0;background:none}.leg{display:grid;gap:12px}.leg p{display:flex;align-items:center;gap:12px;margin:0;font-size:15px}.leg .nt{flex:none;width:66px}.leg span{color:var(--dim)}
 .gx .nt,.stu .nt,.prs .nt,.ep .nt{position:static;width:auto;height:auto;background:none;border-radius:0;display:inline-flex;margin-left:3px}.tn .plb{margin-bottom:0}
 #top b img.mk{width:34px;height:34px;display:block}
+#top b{white-space:nowrap}
+#top .nom{transition:opacity .25s,transform .35s var(--out)}@media(max-width:759px){#top.sc .nom{opacity:0;transform:translateX(-6px)}}
+.bvn{background:none!important;box-shadow:none!important}.bvn img{width:76px;height:76px;display:block;border-radius:0}
