@@ -52,6 +52,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = push ] && ! git diff --name-only HEAD^ HEAD | grep -q '^scripts/' && curl -fsSL -o dist/films.bin "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/films.bin"; then
             echo "Catalogue en ligne conservé"
             curl -fsSL -o dist/maj.txt "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/maj.txt" || rm -f dist/maj.txt
+            curl -fsSL -o dist/ce-soir.json "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/ce-soir.json" || rm -f dist/ce-soir.json
           else
             node scripts/build-data.mjs
             date +%s > dist/maj.txt
