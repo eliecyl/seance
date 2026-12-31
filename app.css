@@ -232,3 +232,14 @@ dialog:has(.fic) .hero{justify-items:start;text-align:start;padding-inline:44px;
 @media(min-width:1200px){.murr{grid-template-columns:repeat(8,1fr)}}
 /* Fenêtre peu haute : l'accueil tient sans faire défiler */
 @media(min-width:900px) and (max-height:760px){.tn .chips{flex-wrap:nowrap;margin-inline:0;padding-inline:0;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}.tn .hd h1{font-size:40px}.tn .stage{height:min(66vh,470px)!important}}
+/* Mon bilan sur grand écran : deux colonnes, pour ne plus laisser la moitié droite vide */
+.nd{position:relative}
+@media(min-width:900px){.bil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}.bil>*{grid-column:1/-1;min-width:0}
+.bil>.tro:has(+.bl .qua){grid-column:1;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}.bil>.tro:has(+.bl .qua) div{align-content:center}.bil>.tro:has(+.bl .qua) strong{font-size:40px}.bil>.tro+.bl:has(.qua){grid-column:2}.bil .qua{max-width:none;gap:12px}
+.bl:has(>.his+.nd){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;grid-template-rows:auto auto 1fr}.bl:has(>.his+.nd)>*{grid-column:1}.bl>.his+.nd{grid-column:2;grid-row:1/4}.bl>.his+.nd .hr{margin-top:0}.bl:has(>.his+.nd) .his{height:auto;min-height:230px;max-width:none}
+.bil .gx{grid-template-columns:repeat(4,1fr);gap:14px}
+.bl:has(>.mond){display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);column-gap:44px}.bl:has(>.mond)>*{grid-column:1/-1}.bl>.mond{grid-column:1;max-width:none;align-self:center}.bl>.mond+.fg{grid-column:2;align-self:center;align-content:start}
+.bil .ep{max-width:none}.bil .ep .im{max-width:110px}
+.bil>.bl:has(.ep):has(+.bl .cal){grid-column:1}.bil>.bl:has(.ep):has(+.bl .cal) .ep{height:300px}.bil>.bl:has(.ep)+.bl:has(.cal){grid-column:2;grid-row:span 2}.bil>.bl:has(.ep)+.bl:has(.cal)+.bl:has(.vb){grid-column:1}.bil .cal{max-width:none}.bil .cal .jv,.bil .cal .cg .im{aspect-ratio:4/5}
+.bil .cal{max-width:680px}}
+@media(min-width:900px) and (max-height:860px){.her{height:440px}}
